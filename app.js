@@ -13,7 +13,7 @@ function spy(){$('#top').classList.toggle('solid',scrollY>60);var cur=-1;secs.fo
 addEventListener('scroll',spy,{passive:true});spy();
 
 /* embudo */
-var FN=['Postulaciones por la convocatoria digital: videos, canciones, historia y creatividad.','Ronda audiovisual en salas de ensayo: presentaciones grabadas, retos musicales y entrevistas.','La competencia principal: episodios de reality, batallas en vivo, transmisión y REACT.','Las finalistas llegan a la jornada final.','La jornada final cierra la temporada: 70% puntaje de producción y jurado, 30% voto digital.'];
+var FN=['Postulaciones por la convocatoria digital: videos, canciones, historia y creatividad.','Ronda audiovisual en salas de ensayo: presentaciones grabadas, retos musicales y entrevistas.','La competencia principal: episodios de reality, batallas en vivo, transmisión y REACT.','Las 5 bandas finalistas tocan en el concierto final.','El concierto final cierra la temporada: 70% puntaje de producción y jurado, 30% voto digital.'];
 function fn(i){$$('#fun .r').forEach(function(r,k){r.style.opacity=k===i?1:.55});$('#fnote').textContent=FN[i]}
 $$('#fun .r').forEach(function(r){r.onclick=r.onmouseenter=function(){fn(+r.dataset.i)}});fn(0);
 
@@ -113,7 +113,7 @@ var PL=[['brand','Marca','"Claro Garage Sessions" en pantalla, escenario, jurado
 $('#five').innerHTML=PL.map(function(p){return '<div class="pil"><svg viewBox="0 0 24 24">'+IC[p[0]]+'</svg><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div>'}).join('');
 
 /* números */
-var DV=[['Episodios de 30 minutos',16,'Formato: 30 minutos por programa. Uno por semana, se transmite todo durante las 16 semanas.'],['Jornadas de batallas en vivo',3,'Eliminatorias y la final.'],['Programas REACT',3,'1 por jornada.'],['Reels de Instagram',36,'Reels semanales, unos 3 por semana.'],['Publicaciones en TikTok',36,'Unas 3 por semana.'],['YouTube Shorts',24,'Unos 2 por semana.'],['Días de Stories',48,'Unos 4 días por semana.']];
+var DV=[['Episodios de 30 minutos',16,'Formato: 30 minutos por programa. Uno por semana, se transmite todo durante las 16 semanas.'],['Jornadas de batallas en vivo',3,'Eliminatorias y un concierto final con las 5 bandas.'],['Programas REACT',3,'1 por jornada.'],['Reels de Instagram',36,'Reels semanales, unos 3 por semana.'],['Publicaciones en TikTok',36,'Unas 3 por semana.'],['YouTube Shorts',24,'Unos 2 por semana.'],['Días de Stories',48,'Unos 4 días por semana.']];
 $('#deliv').innerHTML=DV.map(function(d,i){return '<div class="hb d" data-i="'+i+'"><div class="l">'+d[0]+'</div><div class="tr"><div class="f" style="background:#E2231A;left:0;width:0" data-w="'+(d[1]/48*100)+'"></div></div><div class="v">'+d[1]+'</div></div>'}).join('');
 $$('#deliv .hb').forEach(function(r){r.onmouseenter=r.onclick=function(){var d=DV[+r.dataset.i];$('#ev').innerHTML='<h4>Detalle</h4><b>'+d[1]+' · '+d[0]+'</b><p>'+d[2]+'</p>'}});
 var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('#deliv .f').forEach(function(f){f.style.width=f.dataset.w+'%'});io2.disconnect()}})},{threshold:.3});io2.observe($('#deliv'));
@@ -124,11 +124,11 @@ $('#kp').innerHTML=KP.map(function(k){return '<div style="background:#1d1d1f"><b
 
 /* presupuesto */
 var CL=['Preproducción y dirección ejecutiva','Legal, bases, contratos y derechos','Creatividad, diseño y activos digitales','Grabaciones del reality y perfiles de bandas','Edición, post y adaptaciones','Producción de las 3 jornadas en vivo','Conducción, jurado y necesidades artísticas','Promoción pagada','Logística y operaciones','Analítica y reportes','Reserva de contingencia'];
-var SC=[{amt:'S/ 285,000',tag:'Temporada completa: 8 semanas de preproducción + 16 semanas de show. Incluye el premio para la banda ganadora.',i:[45,10,17,50,20,40,40,30,19,4,10],tot:'S/ 285,000',pay:[142500,85500,57000]}];
+var SC=[{amt:'S/ 285,000',tag:'Temporada completa: 8 semanas de preproducción + 16 semanas de show. Incluye el premio para la banda ganadora.',i:[44,9,16,49,20,48,38,30,17,4,10],tot:'S/ 285,000',pay:[142500,85500,57000]}];
 var PY=['A la firma e inicio · 50%','Antes de las jornadas en vivo · 30%','Entrega final y cierre · 20%'];
 function f(n){return 'S/ '+n.toLocaleString('en-US')}
 function bud(k){var s=SC[k];$('#tg').textContent=s.tag;
-  $('#costs').innerHTML=CL.map(function(l,i){return '<div class="cr"><span>'+l+'</span><div class="t"><div class="f" data-w="'+(s.i[i]/50*100)+'"></div></div><b>'+f(s.i[i]*1000)+'</b></div>'}).join('')+'<div class="cr tot"><span>Costo total sin IGV</span><span></span><b>'+s.tot+'</b></div><div class="cr"><span>IGV (18%)</span><span></span><b>S/ 51,300</b></div><div class="cr tot"><span>Total con IGV</span><span></span><b>S/ 336,300</b></div>';
+  $('#costs').innerHTML=CL.map(function(l,i){return '<div class="cr"><span>'+l+'</span><div class="t"><div class="f" data-w="'+(s.i[i]/49*100)+'"></div></div><b>'+f(s.i[i]*1000)+'</b></div>'}).join('')+'<div class="cr tot"><span>Costo total sin IGV</span><span></span><b>'+s.tot+'</b></div><div class="cr"><span>IGV (18%)</span><span></span><b>S/ 51,300</b></div><div class="cr tot"><span>Total con IGV</span><span></span><b>S/ 336,300</b></div>';
   setTimeout(function(){$$('#costs .f').forEach(function(x){x.style.width=x.dataset.w+'%'})},40);
   $('#pay').innerHTML=s.pay.map(function(p,i){return '<div><b>'+f(p)+'</b>'+PY[i]+'</div>'}).join('');
 }
