@@ -159,3 +159,7 @@ $('#pdf').onclick=async function(){
 };
 addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
 })();
+
+(function(){var t=document.getElementById('top'),b=document.getElementById('burger');if(!b)return;
+b.onclick=function(){t.classList.toggle('open')};
+Array.prototype.forEach.call(t.querySelectorAll('nav a'),function(a){a.addEventListener('click',function(){t.classList.remove('open')})})})();
