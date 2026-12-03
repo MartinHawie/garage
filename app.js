@@ -124,7 +124,7 @@ $('#kp').innerHTML=KP.map(function(k){return '<div style="background:#1d1d1f"><b
 
 /* presupuesto */
 var CL=['Preproducción y dirección ejecutiva','Legal, bases, contratos y derechos','Creatividad, diseño y activos digitales','Grabaciones del reality y perfiles de bandas','Edición, post y adaptaciones','Producción de las 3 jornadas en vivo','Conducción, jurado y necesidades artísticas','Promoción pagada','Logística y operaciones','Analítica y reportes','Reserva de contingencia'];
-var SC=[{amt:'S/ 285,000',tag:'Temporada completa: 8 semanas de preproducción + 16 semanas de show. Incluye el premio para la banda ganadora.',i:[44,9,16,49,20,48,38,30,17,4,10],tot:'S/ 285,000',pay:[142500,85500,57000]}];
+var SC=[{amt:'S/ 285,000',tag:'Temporada completa: 8 semanas de preproducción + 16 semanas de show. Incluye el premio para la banda ganadora.',i:[44,9,17,49,20,48,40,30,17,4,7],tot:'S/ 285,000',pay:[142500,85500,57000]}];
 var PY=['A la firma e inicio · 50%','Antes de las jornadas en vivo · 30%','Entrega final y cierre · 20%'];
 function f(n){return 'S/ '+n.toLocaleString('en-US')}
 function bud(k){var s=SC[k];$('#tg').textContent=s.tag;
